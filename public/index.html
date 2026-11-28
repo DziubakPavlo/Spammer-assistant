@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Симулятор розсилки</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <header class="bg-primary text-white py-4">
+      <div class="container">
+        <h1 class="h3 mb-1">Навчальний симулятор розсилки</h1>
+        <p class="mb-0">Керуйте контактами та перевіряйте кампанії без надсилання реальних листів.</p>
+      </div>
+    </header>
+
+    <main class="container py-4">
+      <div id="notice" class="alert d-none" role="status"></div>
+      <div class="alert alert-info">
+        <strong>Режим симуляції:</strong> застосунок лише записує кампанії в базу даних. Він не надсилає електронні листи.
+      </div>
+
+      <section class="card shadow-sm mb-4" aria-labelledby="contacts-heading">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <h2 class="h5 mb-0" id="contacts-heading">Список контактів</h2>
+          <button class="btn btn-primary" id="add-contact" type="button">Додати адресу</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col"><input class="form-check-input" id="select-all" type="checkbox" aria-label="Вибрати всі контакти"></th>
+                <th scope="col">Прізвище, ім’я та по батькові</th>
+                <th scope="col">Електронна адреса</th>
+                <th scope="col" class="text-end">Дії</th>
+              </tr>
+            </thead>
+            <tbody id="contact-list">
+              <tr><td colspan="4" class="text-center text-secondary py-4">Завантаження контактів…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card shadow-sm mb-4" aria-labelledby="campaign-heading">
+        <div class="card-header">
+          <h2 class="h5 mb-0" id="campaign-heading">Симуляція кампанії</h2>
+        </div>
+        <div class="card-body">
+          <form id="campaign-form">
+            <div class="row g-3">
+              <div class="col-md-5">
+                <label for="template" class="form-label">Зразок повідомлення</label>
+                <select id="template" class="form-select">
+                  <option value="">Власний текст</option>
+                  <option value="news">Новини проєкту</option>
+                  <option value="event">Запрошення на подію</option>
+                  <option value="thanks">Подяка</option>
+                </select>
+              </div>
+              <div class="col-md-7">
+                <label for="subject" class="form-label">Тема</label>
+                <input id="subject" class="form-control" maxlength="200" required>
+              </div>
+              <div class="col-12">
+                <label for="body" class="form-label">Текст повідомлення</label>
+                <textarea id="body" class="form-control" rows="5" maxlength="10000" required></textarea>
+              </div>
+              <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                <button class="btn btn-success" type="submit">Симулювати для вибраних</button>
+                <span class="text-secondary small">Потрібно вибрати від 1 до 500 контактів.</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="card shadow-sm" aria-labelledby="history-heading">
+        <div class="card-header">
+          <h2 class="h5 mb-0" id="history-heading">Останні симуляції</h2>
+        </div>
+        <div class="card-body" id="campaign-history">
+          <p class="text-secondary mb-0">Завантаження історії…</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal fade" id="contact-modal" tabindex="-1" aria-labelledby="contact-modal-title" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="contact-form">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="contact-modal-title">Нова адреса</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+          </div>
+          <div class="modal-body">
+            <input id="contact-id" type="hidden">
+            <div class="mb-3">
+              <label for="last-name" class="form-label">Прізвище</label>
+              <input id="last-name" class="form-control" maxlength="100" required>
+            </div>
+            <div class="mb-3">
+              <label for="first-name" class="form-label">Ім’я</label>
+              <input id="first-name" class="form-control" maxlength="100" required>
+            </div>
+            <div class="mb-3">
+              <label for="middle-name" class="form-label">По батькові</label>
+              <input id="middle-name" class="form-control" maxlength="100">
+            </div>
+            <div>
+              <label for="email" class="form-label">Електронна адреса</label>
+              <input id="email" class="form-control" type="email" maxlength="254" required>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Скасувати</button>
+            <button class="btn btn-primary" type="submit">Зберегти</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
